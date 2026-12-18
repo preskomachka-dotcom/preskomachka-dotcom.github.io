@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3D design and website prices | Pepix Studio</title>
 <meta name="description" content="Prices for 3D product images and small business websites. First 3D image €40, set of 3 for €150, one page website from €200. Fixed quote in writing.">
+<!--country--><script>/* Visitors in Bulgaria get the Bulgarian page, unless they chose English */try{const c=localStorage.getItem("lang"),z=Intl.DateTimeFormat().resolvedOptions().timeZone;if(c?c==="bg":z==="Europe/Sofia"||/^bg/i.test(navigator.language))location.replace("ceni.html"+location.hash)}catch{}</script><!--/country-->
+<script>document.addEventListener("click",e=>{const a=e.target.closest("[data-lang]");if(a)try{localStorage.setItem("lang",a.dataset.lang)}catch{}})</script>
 <link rel="canonical" href="https://preskomachka-dotcom.github.io/prices.html">
 <link rel="alternate" hreflang="en" href="https://preskomachka-dotcom.github.io/prices.html">
 <link rel="alternate" hreflang="bg" href="https://preskomachka-dotcom.github.io/ceni.html">
@@ -16,7 +18,7 @@
 <link rel="stylesheet" href="pages.css">
 </head>
 <body>
-<header class="pad"><b><a href="./">Pepix Studio</a></b><a class="hide" href="./#work">Work</a><a class="hide" href="./#sites">Websites</a><a href="ceni.html" lang="bg" hreflang="bg">Български</a><a class="btn" href="./#contact">Start a project</a></header>
+<header class="pad"><b><a href="./">Pepix Studio</a></b><a class="hide" href="./#work">Work</a><a class="hide" href="./#sites">Websites</a><a href="ceni.html" lang="bg" hreflang="bg" data-lang="bg">Български</a><a class="btn" href="./#contact">Start a project</a></header>
 <main>
 <section class="pad band top">
   <div><h1>3D design and website prices</h1><p>Product images made in Blender and websites for small businesses. You get one fixed price in writing before any work starts.</p><a class="btn" href="./#contact">Ask for a quote</a></div>

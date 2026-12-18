@@ -8,6 +8,11 @@
 <meta property="og:title" content="Pepix Studio">
 <meta property="og:description" content="3D product images and the websites to sell them.">
 <meta property="og:image" content="https://preskomachka-dotcom.github.io/img/wide-ember.jpg">
+<!--country--><script>/* Visitors in Bulgaria get the Bulgarian page, unless they chose English */try{const c=localStorage.getItem("lang"),z=Intl.DateTimeFormat().resolvedOptions().timeZone;if(c?c==="bg":z==="Europe/Sofia"||/^bg/i.test(navigator.language))location.replace("bg.html"+location.hash)}catch{}</script><!--/country-->
+<link rel="alternate" hreflang="en" href="https://preskomachka-dotcom.github.io/">
+<link rel="alternate" hreflang="bg" href="https://preskomachka-dotcom.github.io/bg.html">
+<link rel="alternate" hreflang="x-default" href="https://preskomachka-dotcom.github.io/">
+<script>document.addEventListener("click",e=>{const a=e.target.closest("[data-lang]");if(a)try{localStorage.setItem("lang",a.dataset.lang)}catch{}})</script>
 <link rel="canonical" href="https://preskomachka-dotcom.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:url" content="https://preskomachka-dotcom.github.io/">
@@ -30,7 +35,7 @@ h1,h2{font-weight:600;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}h
 /* header */
 .bar{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:28px;height:72px;color:var(--fg,#1a1210);transition:background .3s,color .3s}
 .bar b{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-right:auto}.bar b a,.bar nav a{text-decoration:none}.bar nav{display:flex;gap:28px;font-weight:500}.bar nav a{padding:12px 0}.bar nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.bar.solid{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}.bar .btn{min-height:44px;padding:8px 20px}
+.bar.solid{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}.bar .btn{min-height:44px;padding:8px 20px}.lang{text-decoration:none;font-weight:500;padding:12px 0}.lang:hover{text-decoration:underline;text-underline-offset:5px}
 /* hero slideshow */
 .hero{position:relative;height:100svh;min-height:600px;max-height:1080px;overflow:hidden;color:var(--fg);background:var(--bg);transition:background .8s,color .5s}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}.slide.on{opacity:1;visibility:visible;transition:opacity .9s}
@@ -68,7 +73,7 @@ form{display:grid;gap:16px}form label{display:grid;gap:6px;font-weight:600}form 
 footer{background:var(--ink);color:#fff;padding-block:32px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
 dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog img{max-width:96vw;max-height:92vh;border-radius:var(--r)}dialog::backdrop{background:#120c0aeb}dialog .round{position:absolute;right:12px;top:12px}
 @media(max-width:820px){
-.bar{height:64px}.bar nav{display:none}
+.bar{height:64px;gap:14px;white-space:nowrap}.bar b{font-size:19px}.bar .lang,.bar .btn{font-size:16px}.bar .btn{padding:8px 16px}.bar nav{display:none}
 .hero{height:auto;min-height:0;max-height:none;padding-top:64px;display:flex;flex-direction:column}.say{position:static;width:auto;padding-block:24px 20px;gap:16px}.say p{font-size:18px}.slides{position:relative;aspect-ratio:1/1;order:2}.slide img{object-position:78% 50%}.dock{position:static;order:3;flex-wrap:wrap;padding-block:16px 20px}.tabs{flex-basis:100%;gap:10px}.ctl{margin:0}
 .lead,.grid,.serv,.contact,.spin{grid-template-columns:minmax(0,1fr)}.spin{padding-top:64px}.spin .pad{padding-inline:16px}#stage{height:auto;aspect-ratio:1/1;-webkit-mask:linear-gradient(#0000,#000 14%);mask:linear-gradient(#0000,#000 14%)}
 .cmp{aspect-ratio:1/1}ol{grid-template-columns:repeat(2,minmax(0,1fr))}.shots .track>*{flex-basis:90%}}
@@ -76,7 +81,7 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog 
 </style>
 </head>
 <body>
-<header class="bar pad" id="bar"><b><a href="#top">Pepix Studio</a></b><nav aria-label="Main"><a href="#work">Work</a><a href="#sites">Websites</a><a href="#services">Services</a><a href="prices.html">Prices</a></nav><a class="btn" href="#contact">Start a project</a></header>
+<header class="bar pad" id="bar"><b><a href="#top">Pepix Studio</a></b><nav aria-label="Main"><a href="#work">Work</a><a href="#sites">Websites</a><a href="#services">Services</a><a href="prices.html">Prices</a></nav><a class="lang" href="bg.html" lang="bg" hreflang="bg" data-lang="bg">Български</a><a class="btn" href="#contact">Start a project</a></header>
 <main id="top">
 <section class="hero play" id="hero" aria-roledescription="carousel" aria-label="Featured 3D work" style="--bg:#b58ee8;--fg:#1a1210">
   <div class="slides" id="slides">
@@ -119,7 +124,7 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog 
 </section>
 
 <section class="pad band" id="services">
-  <div class="head"><h2>What you can order</h2><div class="pr"><a class="btn" href="prices.html">See prices</a><a class="btn" href="ceni.html" lang="bg" hreflang="bg">Цени на български</a></div></div>
+  <div class="head"><h2>What you can order</h2><div class="pr"><a class="btn" href="prices.html">See prices</a></div></div>
   <div class="serv">
     <div><h3>3D in Blender</h3><ul><li>Product images for shops and adverts</li><li>Packaging and label previews</li><li>360° product views</li><li>Isometric rooms and scenes</li></ul></div>
     <div><h3>Websites</h3><ul><li>One page sites for local businesses</li><li>Product launch pages</li><li>Redesign of an old site</li><li>Layouts that work on phones</li></ul></div>
