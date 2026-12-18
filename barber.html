@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бръснарница Ъгъла</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b3202c;--cream:#f7ead2;--blue:#17365f}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.55 "Golos Text",Arial,sans-serif;color:var(--blue);background:var(--cream);overflow-x:clip}
+h1,h2,p{margin:0}h1,h2,nav b{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.08}h1{font-size:clamp(42px,6vw,84px)}h2{font-size:clamp(32px,4vw,50px)}
+.pad{padding-inline:max(5vw,16px)}nav{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;padding-block:14px}nav b{font-size:26px;margin-right:auto}nav a{color:inherit;padding-block:8px}
+.hero{background:var(--red);color:var(--cream);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);min-height:min(88svh,780px)}
+.hero>div{align-self:center;padding-block:48px}.hero p{font-size:20px;margin:20px 0 28px;max-width:34ch}.hero svg{width:100%;height:100%;max-height:780px;display:block}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--cream);color:var(--blue);font:600 17px "Golos Text",Arial;padding:15px 26px;border-radius:4px;text-decoration:none}:focus-visible{outline:3px solid #e9a13b;outline-offset:3px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,7vw,110px);padding-block:clamp(56px,7vw,100px)}
+dl{margin:24px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1.5px solid #17365f40;font-size:19px}dd{margin:0;font-weight:600;white-space:nowrap}
+form{background:var(--blue);color:var(--cream);padding:clamp(20px,3vw,40px);border-radius:8px;display:grid;gap:14px;align-content:start}label{display:grid;gap:5px}input,select{font:inherit;min-height:48px;padding:10px;width:100%;border:0;border-radius:4px;background:#fff;color:var(--blue)}
+footer{background:var(--blue);color:var(--cream);padding-block:24px}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.hero svg{height:340px}.hero>div{padding-bottom:12px}}
+</style>
+</head>
+<body>
+<nav class="pad"><b>Ъгъла</b><a href="#ceni">Цени</a><a href="#chas">Запази час</a><a href="index.html">Към портфолиото</a></nav>
+<main>
+<section class="hero"><div class="pad"><h1>Добра прическа, без чакане</h1><p>Избери услуга и час, а столът те чака. Отворено от понеделник до събота, 10 до 19 ч.</p><a class="btn" href="#chas">Запази час</a></div>
+<svg viewBox="0 0 500 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Бръснарски стълб, ножица и гребен"><defs><clipPath id="p"><rect x="170" y="130" width="130" height="350"/></clipPath><linearGradient id="g"><stop stop-color="#fff" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>
+<circle cx="255" cy="310" r="270" fill="#e9a13b"/><path d="M300 150 500 350V600H180z" fill="#17365f" opacity=".22"/>
+<g clip-path="url(#p)"><rect x="170" y="130" width="130" height="350" fill="#fff8ea"/><g id="s"></g><rect x="170" y="130" width="130" height="350" fill="url(#g)"/></g>
+<g fill="#17365f"><rect x="155" y="104" width="160" height="32" rx="8"/><path d="M175 104a60 52 0 0 1 120 0z"/><rect x="155" y="474" width="160" height="32" rx="8"/><path d="M175 506h120l-22 40h-76z"/></g><circle cx="235" cy="42" r="17" fill="#17365f"/>
+<g transform="rotate(14 400 320)"><g fill="none" stroke="#17365f" stroke-width="13"><circle cx="372" cy="440" r="29"/><circle cx="432" cy="440" r="29"/></g><path d="M383 412 424 200q10 60-8 118l-22 98z" fill="#fff8ea"/><path d="M421 412 380 200q-10 60 8 118l22 98z" fill="#dfe6ee"/><circle cx="402" cy="342" r="7" fill="#17365f"/></g>
+<g transform="rotate(-10 90 320)" fill="#17365f"><rect x="62" y="190" width="24" height="260" rx="8"/><g id="c"></g></g></svg></section>
+<section class="pad two"><div id="ceni"><h2>Цени</h2><dl><div><dt>Подстригване</dt><dd>15 €</dd></div><div><dt>Подстригване и брада</dt><dd>23 €</dd></div><div><dt>Оформяне на брада</dt><dd>10 €</dd></div><div><dt>Детско подстригване</dt><dd>12 €</dd></div><div><dt>Бръснене с бръснач</dt><dd>14 €</dd></div></dl></div>
+<form id="chas"><h2>Запази час</h2><label>Име<input id="n" required autocomplete="name"></label><label>Услуга<select id="u"><option>Подстригване</option><option>Подстригване и брада</option><option>Оформяне на брада</option><option>Детско подстригване</option><option>Бръснене с бръснач</option></select></label><label>Ден<input id="d" type="date" required></label><label>Час<select id="h"></select></label><button class="btn">Запази</button><p id="o" role="status"></p></form></section>
+</main>
+<footer class="pad">Примерен сайт за измислена бръснарница, направен от Pepix Studio.</footer>
+<script>
+{
+  const $=i=>document.getElementById(i);
+  $("s").innerHTML=Array.from({length:8},(_,i)=>{const y=60+i*70;return `<path d="M170 ${y+70}L300 ${y}v32L170 ${y+102}z" fill="${i%2?"#17365f":"#b3202c"}"/>`}).join("");
+  $("c").innerHTML=Array.from({length:17},(_,i)=>`<rect x="82" y="${198+i*15}" width="40" height="7" rx="3"/>`).join("");
+  $("h").innerHTML=Array.from({length:9},(_,i)=>`<option>${10+i}:00</option>`).join("");
+  const n=new Date(),pad=x=>String(x).padStart(2,"0");$("d").min=`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;
+  $("chas").onsubmit=e=>{e.preventDefault();const [y,m,d]=$("d").value.split("-").map(Number);
+    $("o").textContent=new Date(y,m-1,d).getDay()===0?"В неделя не работим. Избери друг ден.":`${$("n").value}, избра ${$("u").value.toLowerCase()} на ${pad(d)}.${pad(m)} в ${$("h").value}. Това е демо, часът не е запазен наистина.`};
+}
+</script>
+</body>
+</html>
