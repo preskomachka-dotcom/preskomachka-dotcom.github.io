@@ -29,7 +29,7 @@ nav b{font-size:22px;margin-right:auto}nav a{padding:10px 0;font-weight:500;text
 figure{margin:0}figure img{width:100%;height:100%;object-fit:cover;border-radius:6px}
 figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:6px}
 figcaption{padding-top:12px}figcaption b{font-size:20px}
-.a{grid-column:span 7}.b{grid-column:span 5}.a button,.b button{height:clamp(260px,42vw,560px)}
+.a{grid-column:span 7}.b{grid-column:span 5}.c{grid-column:span 6}.c button{aspect-ratio:1/1}.a button,.b button{height:clamp(260px,42vw,560px)}
 .sites{background:var(--green);color:#fff}
 .site{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:48px}
 .site img{border-radius:8px;width:100%;box-shadow:0 18px 40px #0004}.site p{margin:10px 0 18px}.site .btn{background:#fff;color:var(--ink)}.site .btn:hover{background:var(--sun)}
@@ -43,7 +43,7 @@ input,select,textarea{font:inherit;width:100%;padding:12px;border:0;border-radiu
 #msg{min-height:1.5em}footer{padding-block:28px;background:var(--ink);color:#fff}
 dialog{border:0;padding:0;background:none;max-width:min(94vw,1300px)}dialog img{max-height:90vh;border-radius:6px}dialog::backdrop{background:#2b1206e6}
 @media(max-width:1100px){.hero{min-height:0}.hero>img{position:static;order:9;height:auto;aspect-ratio:4/3;object-position:50% 100%}}
-@media(max-width:760px){nav a{display:none}.a,.b{grid-column:1/-1}.a button,.b button{height:auto;aspect-ratio:4/3}.site,.cols,.contact{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){nav a{display:none}.a,.b,.c{grid-column:1/-1}.a button,.b button{height:auto;aspect-ratio:4/3}.site,.cols,.contact{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -65,6 +65,8 @@ dialog{border:0;padding:0;background:none;max-width:min(94vw,1300px)}dialog img{
     <figure class="b"><button aria-label="Enlarge headphones render"><img src="img/headphones.jpg" alt="Cream headphones floating on a blue background"></button><figcaption><b>Halo headphones</b><br>Product modelled from scratch, studio lighting</figcaption></figure>
     <figure class="b"><button aria-label="Enlarge room render"><img src="img/room.jpg" alt="Isometric bedroom with desk, bed and plant"></button><figcaption><b>Corner room</b><br>Isometric interior for games, apps and explainers</figcaption></figure>
     <figure class="a"><button aria-label="Enlarge soda render"><img src="img/soda.jpg" alt="Raspberry, blood orange and lime soda cans"></button><figcaption><b>Zesto soda</b><br>Packaging visual with three flavours in one scene</figcaption></figure>
+    <figure class="c"><button aria-label="Enlarge kombucha render"><img src="img/kombucha.jpg" alt="Purple Fenn kombucha can with lavender, lemon and ice"></button><figcaption><b>Fenn kombucha</b><br>Drink can in a scene built from its ingredients</figcaption></figure>
+    <figure class="c"><button aria-label="Enlarge hot sauce render"><img src="img/sauce.jpg" alt="Ember hot sauce bottle with peaches and chillies on teal"></button><figcaption><b>Ember hot sauce</b><br>Glass bottle and label for shops and social posts</figcaption></figure>
   </div>
 </section>
 <section class="pad band sites" id="sites">
