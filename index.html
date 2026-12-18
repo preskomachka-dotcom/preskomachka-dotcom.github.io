@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pepix Studio</title>
+<meta name="description" content="3D product images made in Blender, and the websites that show them. Concept work, services and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#ffb629;--ink:#2b1206;--red:#e8421a;--paper:#fffaf1;--green:#0f6b48}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Familjen Grotesk",Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,64px);max-width:17ch}h2{font-size:clamp(32px,4vw,48px)}h3{font-size:24px;line-height:1.2}
+.pad{padding-inline:max(5vw,16px)}.band{padding-block:clamp(48px,7vw,96px)}
+.hero{position:relative;background:var(--sun);min-height:min(100svh,980px);display:flex;flex-direction:column;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero>*:not(img){position:relative}
+nav{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding-block:14px}
+nav b{font-size:22px;margin-right:auto}nav a{padding:10px 0;font-weight:500;text-decoration:none}nav a:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:13px 24px;font:500 17px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--red)}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;padding-top:clamp(12px,2.5vh,36px)}
+.top div{max-width:32ch}.top p{margin-bottom:16px;font-size:18px;font-weight:500;line-height:1.4}
+.note{margin-top:12px;max-width:62ch}
+.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 24px;margin-top:40px}
+figure{margin:0}figure img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:6px}
+figcaption{padding-top:12px}figcaption b{font-size:20px}
+.a{grid-column:span 7}.b{grid-column:span 5}.a button,.b button{height:clamp(260px,42vw,560px)}
+.sites{background:var(--green);color:#fff}
+.site{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:48px}
+.site img{border-radius:8px;width:100%;box-shadow:0 18px 40px #0004}.site p{margin:10px 0 18px}.site .btn{background:#fff;color:var(--ink)}.site .btn:hover{background:var(--sun)}
+.serv{background:var(--sun)}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,6vw,96px);margin-top:36px}
+ul{margin:14px 0 0;padding:0;list-style:none}li{padding:11px 0;border-top:1.5px solid #2b120640}
+ol{margin:36px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+ol li{border-top:4px solid var(--red)}ol b{display:block;font-size:20px;margin-bottom:4px}
+.contact{background:var(--red);color:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,6vw,96px)}
+form{display:grid;gap:14px}label{display:grid;gap:5px;font-weight:500}
+input,select,textarea{font:inherit;width:100%;padding:12px;border:0;border-radius:6px;background:#fff;color:var(--ink);min-height:48px}
+#msg{min-height:1.5em}footer{padding-block:28px;background:var(--ink);color:#fff}
+dialog{border:0;padding:0;background:none;max-width:min(94vw,1300px)}dialog img{max-height:90vh;border-radius:6px}dialog::backdrop{background:#2b1206e6}
+@media(max-width:1100px){.hero{min-height:0}.hero>img{position:static;order:9;height:auto;aspect-ratio:4/3;object-position:50% 100%}}
+@media(max-width:760px){nav a{display:none}.a,.b{grid-column:1/-1}.a button,.b button{height:auto;aspect-ratio:4/3}.site,.cols,.contact{grid-template-columns:minmax(0,1fr)}ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img src="img/hero.jpg" alt="Three Zesto soda cans with orange and lime slices and ice, rendered in Blender">
+  <nav class="pad"><b>Pepix Studio</b><a href="#work">3D work</a><a href="#sites">Websites</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <div class="pad top">
+    <h1>3D product images, and the websites to sell them</h1>
+    <div><p>No photo shoot and no samples to post. Your product is modelled in Blender and shown on a site built around it.</p><a class="btn" href="#contact">Start a project</a></div>
+  </div>
+</header>
+<main>
+<section class="pad band" id="work">
+  <h2>3D work</h2>
+  <p class="note">These are concept projects for invented brands, made to show style and quality. They were not commissioned by clients.</p>
+  <div class="work">
+    <figure class="a"><button aria-label="Enlarge perfume render"><img src="img/perfume.jpg" alt="Amber perfume bottle on terracotta podiums with gold spheres"></button><figcaption><b>Soléa perfume</b><br>Glass, liquid and warm directional light</figcaption></figure>
+    <figure class="b"><button aria-label="Enlarge headphones render"><img src="img/headphones.jpg" alt="Cream headphones floating on a blue background"></button><figcaption><b>Halo headphones</b><br>Product modelled from scratch, studio lighting</figcaption></figure>
+    <figure class="b"><button aria-label="Enlarge room render"><img src="img/room.jpg" alt="Isometric bedroom with desk, bed and plant"></button><figcaption><b>Corner room</b><br>Isometric interior for games, apps and explainers</figcaption></figure>
+    <figure class="a"><button aria-label="Enlarge soda render"><img src="img/soda.jpg" alt="Raspberry, blood orange and lime soda cans"></button><figcaption><b>Zesto soda</b><br>Packaging visual with three flavours in one scene</figcaption></figure>
+  </div>
+</section>
+<section class="pad band sites" id="sites">
+  <h2>Websites</h2>
+  <p class="note">Three working demo sites. Open them on your phone too.</p>
+  <div class="site"><img src="img/site-zesto.jpg" alt="Zesto website"><div><h3>Zesto</h3><p>A drinks brand page where picking a flavour changes the whole screen.</p><a class="btn" href="zesto.html">Open Zesto</a></div></div>
+  <div class="site"><img src="img/site-halo.jpg" alt="Halo website"><div><h3>Halo</h3><p>A single product launch page built around one large render.</p><a class="btn" href="halo.html">Open Halo</a></div></div>
+  <div class="site"><img src="img/site-barber.jpg" alt="Barbershop website in Bulgarian"><div><h3>Бръснарница Ъгъла</h3><p>A local barbershop site in Bulgarian with prices and a booking form.</p><a class="btn" href="barber.html">Open the barbershop</a></div></div>
+</section>
+<section class="pad band serv" id="services">
+  <h2>What you can order</h2>
+  <div class="cols">
+    <div><h3>3D in Blender</h3><ul><li>Product images for shops and adverts</li><li>Packaging and label previews</li><li>Isometric rooms and scenes</li><li>Models for games</li></ul></div>
+    <div><h3>Websites</h3><ul><li>One page sites for local businesses</li><li>Product launch pages</li><li>Redesign of an old site</li><li>Layouts that work on phones</li></ul></div>
+  </div>
+  <ol><li><b>Brief</b>You send photos, links and a deadline.</li><li><b>Fixed quote</b>One price, agreed in writing.</li><li><b>Preview</b>You see a draft and ask for changes.</li><li><b>Delivery</b>Final files once the balance is paid.</li></ol>
+</section>
+<section class="pad band contact" id="contact">
+  <div><h2>Tell me what you are making</h2><p class="note">A sentence or two is enough to start. A photo of the product or a link to your current site helps.</p><p class="note">Or write to <a href="mailto:preskomachka@gmail.com">preskomachka@gmail.com</a></p></div>
+  <form id="f">
+    <label>Your name<input id="name" autocomplete="name" required></label>
+    <label>What do you need?<select id="kind"><option>3D product images</option><option>A website</option><option>3D and a website</option><option>Something else</option></select></label>
+    <label>About the project<textarea id="about" rows="4" required></textarea></label>
+    <button class="btn">Write the message</button><div id="msg" role="status"></div>
+  </form>
+</section>
+</main>
+<footer class="pad">Pepix Studio. Concept work made in Blender and code with the help of AI tools.</footer>
+<dialog id="d"><img alt=""></dialog>
+<script>
+{
+  // Contact email used by the form
+  const EMAIL = "preskomachka@gmail.com";
+  const $ = id => document.getElementById(id), d = $("d"), big = d.firstElementChild;
+  for (const b of document.querySelectorAll("figure button")) b.onclick = () => { const i = b.firstElementChild; big.src = i.src; big.alt = i.alt; d.showModal(); };
+  d.onclick = () => d.close();
+  $("f").onsubmit = async e => {
+    e.preventDefault();
+    const text = `Name: ${$("name").value}\nNeed: ${$("kind").value}\n\n${$("about").value}`;
+    if (EMAIL) { location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Project: " + $("kind").value)}&body=${encodeURIComponent(text)}`; $("msg").textContent = "Your email app should open with the message."; return; }
+    $("msg").textContent = "The contact email is not set up yet, so nothing was sent.";
+  };
+}
+</script>
+</body>
+</html>
