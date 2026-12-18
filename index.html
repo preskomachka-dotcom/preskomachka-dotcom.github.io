@@ -148,6 +148,8 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog 
 {
   // Contact email used by the form
   const EMAIL = "preskomachka@gmail.com";
+  // FormSubmit code that delivers to the address above
+  const FORM_CODE = "5342bf81a9677d12116d9c5dbc8aa64e";
   // Projects: name, text, image description, images in img/
   const WORK = [
     ["Ember hot sauce", "Glass, label and fresh ingredients", "Ember hot sauce bottle with peaches and chillies", ["ember-final", "ember-2", "ember-3"]],
@@ -220,7 +222,7 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog 
     const go = $("go"), stop = new AbortController(), late = setTimeout(() => stop.abort(), 100000), slow = setTimeout(() => backup("This is taking longer than usual. You can keep waiting, or send it this way:", "Still sending..."), 10000);
     go.disabled = true; $("send").hidden = true; $("msg").textContent = "Sending...";
     try {
-      const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {method: "POST", signal: stop.signal, headers: {"Content-Type": "application/json", Accept: "application/json"},
+      const r = await fetch(`https://formsubmit.co/ajax/${FORM_CODE}`, {method: "POST", signal: stop.signal, headers: {"Content-Type": "application/json", Accept: "application/json"},
         body: JSON.stringify({name: $("name").value, email: $("mail").value, need: $("kind").value, message: $("about").value, _subject: `Pepix Studio: ${$("kind").value}`, _template: "table", _honey: $("trap").value})});
       const a = await r.json();
       if (!r.ok || String(a.success) !== "true") throw new Error(a.message || r.status);
