@@ -217,7 +217,7 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog 
   };
   $("f").onsubmit = async e => {
     e.preventDefault();
-    const go = $("go"), stop = new AbortController(), late = setTimeout(() => stop.abort(), 20000);
+    const go = $("go"), stop = new AbortController(), late = setTimeout(() => stop.abort(), 100000), slow = setTimeout(() => $("msg").textContent = "Still sending. This can take a minute, please keep the page open.", 6000);
     go.disabled = true; $("send").hidden = true; $("msg").textContent = "Sending...";
     try {
       const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {method: "POST", signal: stop.signal, headers: {"Content-Type": "application/json", Accept: "application/json"},
@@ -225,8 +225,8 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog 
       const a = await r.json();
       if (!r.ok || String(a.success) !== "true") throw new Error(a.message || r.status);
       $("f").reset(); $("msg").textContent = "Thank you! Your message was sent.";
-    } catch (x) { console.warn("Form:", x.message); backup(); }
-    clearTimeout(late); go.disabled = false;
+    } catch (x) { clearTimeout(slow); console.warn("Form:", x.message); backup(); }
+    clearTimeout(late); clearTimeout(slow); go.disabled = false;
   };
   $("f").oninput = () => { $("send").hidden = true; $("msg").textContent = ""; };
   $("copy").onclick = async () => {
