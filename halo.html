@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halo headphones</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;font:17px/1.55 Outfit,Arial,sans-serif;color:#fff;background:#2746c4;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-weight:600;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.03em;max-width:9ch}h2{font-weight:600;font-size:clamp(32px,4vw,50px);line-height:1.08;max-width:18ch}h3{font-size:22px;font-weight:600}
+.pad{padding-inline:max(5vw,16px)}.hero{position:relative;min-height:min(100svh,940px);display:flex;flex-direction:column;overflow:hidden}
+.hero>img{position:absolute;inset:0 0 0 auto;width:74%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}
+nav{position:relative;display:flex;gap:24px;align-items:center;padding-block:18px}nav b{font-size:24px;font-weight:600;margin-right:auto}nav a{color:#fff}
+.copy{position:relative;margin-block:auto;padding-block:40px}.copy p{max-width:30ch;font-size:20px;margin:20px 0 28px}
+.btn{display:inline-block;background:#ff5d3b;color:#1c0a05;font-weight:600;padding:14px 26px;border-radius:99px;text-decoration:none}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.feat{background:#f6f1e7;color:#1b2140;padding-block:clamp(56px,8vw,110px)}.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.crop{height:300px;border-radius:14px;margin-bottom:16px;background:url(img/headphones.jpg) var(--p)/var(--z)}
+.end{padding-block:clamp(56px,8vw,110px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}footer{padding-block:22px;background:#172a80}
+@media(max-width:760px){.hero{min-height:0}.hero>img{position:static;order:3;width:100%;height:auto;-webkit-mask:linear-gradient(#0000,#000 20%);mask:linear-gradient(#0000,#000 20%)}.copy{padding-block:24px 0}.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero"><img src="img/headphones.jpg" alt="Cream Halo headphones floating on blue">
+<nav class="pad"><b>Halo</b><a href="#close">Details</a><a href="index.html">Back to portfolio</a></nav>
+<div class="pad copy"><h1>Quiet looks good on you</h1><p>Soft over-ear headphones with one dial and nothing to learn.</p><a class="btn" href="#close">See them up close</a></div></header>
+<main><section class="pad feat" id="close"><h2>Made to be picked up every day</h2><div class="row">
+<div><div class="crop" style="--p:14% 92%;--z:290%"></div><h3>One coral dial</h3><p>Turn for volume, press to pause.</p></div>
+<div><div class="crop" style="--p:74% 62%;--z:290%"></div><h3>Deep cushions</h3><p>Thick padding that sits around the ear, not on it.</p></div>
+<div><div class="crop" style="--p:48% 6%;--z:250%"></div><h3>Padded band</h3><p>A wide, soft strip spreads the weight.</p></div></div></section>
+<section class="pad end"><h2>Your product could have a page like this</h2><a class="btn" href="index.html#contact">Start a project</a></section></main>
+<footer class="pad">Demo site for an invented product, by Pepix Studio.</footer>
+</body>
+</html>
