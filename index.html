@@ -209,23 +209,23 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog 
 
   // Contact form: sends through FormSubmit. If that fails, the visitor can use Gmail, an email app or copy.
   const letter = () => [`Project: ${$("kind").value}`, `Name: ${$("name").value}\nEmail: ${$("mail").value}\nNeed: ${$("kind").value}\n\n${$("about").value}`];
-  const backup = () => {
+  const backup = (why, note = "") => {
     const [su, body] = letter().map(encodeURIComponent);
     $("gm").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${su}&body=${body}`;
     $("app").href = `mailto:${EMAIL}?subject=${su}&body=${body}`;
-    $("msg").textContent = ""; $("send").hidden = false; $("send").focus();
+    $("send").firstElementChild.textContent = why; $("msg").textContent = note; $("send").hidden = false; $("send").focus();
   };
   $("f").onsubmit = async e => {
     e.preventDefault();
-    const go = $("go"), stop = new AbortController(), late = setTimeout(() => stop.abort(), 100000), slow = setTimeout(() => $("msg").textContent = "Still sending. This can take a minute, please keep the page open.", 6000);
+    const go = $("go"), stop = new AbortController(), late = setTimeout(() => stop.abort(), 100000), slow = setTimeout(() => backup("This is taking longer than usual. You can keep waiting, or send it this way:", "Still sending..."), 10000);
     go.disabled = true; $("send").hidden = true; $("msg").textContent = "Sending...";
     try {
       const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {method: "POST", signal: stop.signal, headers: {"Content-Type": "application/json", Accept: "application/json"},
         body: JSON.stringify({name: $("name").value, email: $("mail").value, need: $("kind").value, message: $("about").value, _subject: `Pepix Studio: ${$("kind").value}`, _template: "table", _honey: $("trap").value})});
       const a = await r.json();
       if (!r.ok || String(a.success) !== "true") throw new Error(a.message || r.status);
-      $("f").reset(); $("msg").textContent = "Thank you! Your message was sent.";
-    } catch (x) { clearTimeout(slow); console.warn("Form:", x.message); backup(); }
+      $("f").reset(); $("send").hidden = true; $("msg").textContent = "Thank you! Your message was sent.";
+    } catch (x) { clearTimeout(slow); console.warn("Form:", x.message); backup("The message could not be sent from here. Your text is safe, please send it this way:"); }
     clearTimeout(late); clearTimeout(slow); go.disabled = false;
   };
   $("f").oninput = () => { $("send").hidden = true; $("msg").textContent = ""; };
